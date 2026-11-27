@@ -6,6 +6,12 @@
 <title>QB工作室 · QB音乐 · 清书英文站</title>
 <meta name="description" content="QB工作室官方主页，汇集开源Windows音乐客户端QB音乐、清书英文站等项目入口，提供开源软件下载、在线使用文档、更新日志与项目源码链接，欢迎访问体验，所有项目均为免费开源软件。支持自主部署与二次开发，站点内容持续更新，是了解作者全部开源项目的统一入口。">
 <meta name="theme-color" content="#F2F3F5">
+<script>/* 提前应用主题，避免首屏闪烁。与 hengshuistyle 共用 hst-theme 这个键，
+   同源下两个站点共用一份设置 */(function(){try{var t=localStorage.getItem("hst-theme");
+if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+document.documentElement.setAttribute("data-theme",t);
+var m=document.querySelector('meta[name="theme-color"]');
+if(m&&t==="dark"){m.setAttribute("content","#121517");}}catch(e){}})();</script>
 <!-- 搜狗站长验证 -->
 <meta name="sogou_site_verification" content="6tP3cVJk8R" />
 <link rel="canonical" href="https://laixinquan.github.io/">
@@ -33,6 +39,36 @@
     --brand-2: #ffa033;
     --blue: #1e7bf5;
     --radius: 10px;
+    /* 主题切换相关：渐变带、悬停底色、弹窗遮罩、次要文字 */
+    --top-bg: linear-gradient(180deg, #6b90bc 0%, #86a4c6 22%, #b9c6d8 50%, #dde0e6 74%, var(--bg-page) 100%);
+    --hover: #f7f8fa;
+    --chevron: #c2c2c8;
+    --mask: rgba(30, 32, 38, 0.42);
+    --dialog-shadow: 0 18px 48px rgba(20, 30, 45, 0.18);
+    --avatar-bg: #d7dce4;
+    --dlg-org: #f5822a;
+    --btn-hover: #1869d8;
+  }
+
+  /* 深色主题：只覆盖变量，其余样式自动跟随 */
+  [data-theme="dark"] {
+    --bg-card: #191d20;
+    --bg-page: #111417;
+    --text: #e6ebe8;
+    --text-sub: #9aa5a2;
+    --text-weak: #6d7876;
+    --line: #272e30;
+    --brand: #ff8a3d;
+    --brand-2: #ffb968;
+    --blue: #4a9bff;
+    --top-bg: linear-gradient(180deg, #1d2c3f 0%, #1a2431 22%, #161d24 50%, #131719 74%, var(--bg-page) 100%);
+    --hover: #20262a;
+    --chevron: #4b5457;
+    --mask: rgba(0, 0, 0, 0.6);
+    --dialog-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    --avatar-bg: #2b3338;
+    --dlg-org: #ff9a4d;
+    --btn-hover: #2f7fe0;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,7 +91,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 380px;
-    background: linear-gradient(180deg, #6b90bc 0%, #86a4c6 22%, #b9c6d8 50%, #dde0e6 74%, var(--bg-page) 100%);
+    background: var(--top-bg);
     z-index: 0;
     will-change: transform;
     transform: translateZ(0);
@@ -74,6 +110,7 @@
     background: var(--bg-card);
     border-radius: var(--radius);
     box-shadow: 0 1px 2px rgba(20, 30, 45, 0.05);
+    transition: background-color .28s ease, box-shadow .28s ease;
     margin-bottom: 12px;
     overflow: hidden;
   }
@@ -136,7 +173,7 @@
     transition: background .2s;
   }
 
-  .product:hover { background: #f7f8fa; }
+  .product:hover { background: var(--hover); }
 
   /* 产品图标：直接使用 App 图标原图，自带圆角 */
   .product-icon {
@@ -188,13 +225,13 @@
     transition: background .2s;
   }
 
-  .contact-row:hover { background: #f7f8fa; }
+  .contact-row:hover { background: var(--hover); }
 
   .chevron {
     width: 7px;
     height: 7px;
-    border-top: 1.6px solid #c2c2c8;
-    border-right: 1.6px solid #c2c2c8;
+    border-top: 1.6px solid var(--chevron);
+    border-right: 1.6px solid var(--chevron);
     transform: rotate(45deg);
     flex: none;
     margin-left: 12px;
@@ -216,7 +253,7 @@
   .mask {
     position: fixed;
     inset: 0;
-    background: rgba(30, 32, 38, 0.42);
+    background: var(--mask);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -235,11 +272,11 @@
     max-width: 380px;
     max-height: 88vh;
     overflow-y: auto;
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 12px;
     padding: 30px 28px 24px;
     text-align: center;
-    box-shadow: 0 18px 48px rgba(20, 30, 45, 0.18);
+    box-shadow: var(--dialog-shadow);
     transform: translateY(10px) scale(.98);
     transition: transform .22s ease;
   }
@@ -255,14 +292,14 @@
     border: 0;
     background: none;
     cursor: pointer;
-    color: #b8b8be;
+    color: var(--text-weak);
     font-size: 20px;
     line-height: 1;
     border-radius: 6px;
     transition: color .2s, background .2s;
   }
 
-  .dlg-close:hover { color: #6b6b70; background: #f4f5f7; }
+  .dlg-close:hover { color: var(--text-sub); background: var(--hover); }
 
   .dlg-title {
     font-size: 18px;
@@ -283,7 +320,7 @@
     object-fit: cover;
     display: block;
     margin: 24px auto 12px;
-    background: #d7dce4;
+    background: var(--avatar-bg);
   }
 
   .dlg-name {
@@ -294,7 +331,7 @@
 
   .dlg-org {
     font-size: 13.5px;
-    color: #f5822a;
+    color: var(--dlg-org);
     margin-top: 2px;
   }
 
@@ -312,7 +349,7 @@
     transition: background .2s;
   }
 
-  .btn-primary:hover { background: #1869d8; }
+  .btn-primary:hover { background: var(--btn-hover); }
 
   .dlg-divider {
     height: 1px;
@@ -340,10 +377,157 @@
     gap: 5px;
     margin-top: 10px;
     font-size: 12px;
-    color: #b4b4ba;
+    color: var(--text-weak);
   }
 
-  .wecom-brand svg { width: 14px; height: 14px; fill: #c8c8ce; }
+  .wecom-brand svg { width: 14px; height: 14px; fill: var(--text-weak); }
+
+
+  /* ========== 深色 / 浅色主题开关 ==========
+     与 hengshuistyle 同一个组件：太阳/月亮滑块，尺寸与动画一致。
+     data-theme 在 html 上，active 类由脚本同步。 */
+  .theme-fab {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .theme-switch {
+    position: relative;
+    width: 96px;
+    height: 40px;
+    border-radius: 40px;
+    overflow: hidden;
+    cursor: pointer;
+    flex: none;
+    box-shadow: inset 0 0 0 1px rgba(20, 30, 25, .10), 0 1px 2px rgba(20, 30, 25, .08);
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow .28s ease;
+  }
+
+  [data-theme="dark"] .theme-switch {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), 0 1px 2px rgba(0, 0, 0, .5);
+  }
+
+  .theme-switch:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+
+  .theme-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 90px;
+    transform: scale(0.4364);
+    transform-origin: 0 0;
+    border-radius: 90px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 20px, #fff, #fff 6px, transparent 7px, transparent),
+      radial-gradient(circle at 35% 45px, #fff, #fff 1px, transparent 2px, transparent),
+      radial-gradient(circle at 10% 70px, #fff, #fff 2.5px, transparent 3.5px, transparent),
+      radial-gradient(circle at 25% 15px, #fff, #fff 3px, transparent 4px, transparent),
+      radial-gradient(circle at 15% 50px, #fff, #fff 1.5px, transparent 2.5px, transparent),
+      radial-gradient(circle at 30% 75px, #fff, #fff 5px, transparent 6px, transparent),
+      radial-gradient(circle at 5% 30px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+      radial-gradient(circle at 25% 60px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+      radial-gradient(circle at 7% 35px, #fff, #fff 0.5px, transparent 1.5px, transparent),
+      linear-gradient(90deg, #2b303e, #2b303e 50%, #5a81b4 50%, #5a81b4);
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    transition: background-position .5s ease;
+  }
+
+  .theme-canvas::before,
+  .theme-canvas::after {
+    content: "";
+    position: absolute;
+    transition: all .5s ease;
+  }
+
+  /* 太阳 */
+  .theme-canvas::before {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #e9cb50;
+    inset: 7.5px;
+    box-shadow: 0 0 5px #333, inset 2px 2px 3px #f8f4e4, inset -2px -2px 3px #665613;
+    z-index: 1;
+  }
+
+  /* 光晕与云朵 */
+  .theme-canvas::after {
+    width: 70px;
+    height: 70px;
+    inset: 10px;
+    border-radius: 50%;
+    box-shadow:
+      10px 60px 0 10px #fff, 65px 60px 0 5px #fff, 95px 70px 0 10px #fff,
+      135px 45px 0 5px #fff, 170px 35px 0 10px #fff, 195px -5px 0 10px #fff,
+      -10px 0 0 50px rgba(255, 255, 255, .2),
+      15px 0 0 50px rgba(255, 255, 255, .15),
+      40px 0 0 50px rgba(255, 255, 255, .21),
+      10px 40px 0 10px #abc1d9, 70px 35px 0 10px #abc1d9, 95px 40px 0 10px #abc1d9,
+      135px 20px 0 10px #abc1d9, 155px 15px 0 10px #abc1d9, 190px -20px 0 10px #abc1d9;
+  }
+
+  .theme-switch:hover .theme-canvas::before {
+    filter: contrast(90%) brightness(110%);
+  }
+
+  /* 夜间状态 */
+  .theme-canvas.active { background-position: 0 0; }
+
+  .theme-canvas.active::before {
+    transform: translateX(130px);
+    background:
+      radial-gradient(circle at 50% 20px, #939aa5, #939aa5 6.5px, transparent 7px, transparent),
+      radial-gradient(circle at 35% 45px, #939aa5, #939aa5 11.5px, transparent 12px, transparent),
+      radial-gradient(circle at 72% 50px, #939aa5, #939aa5 8.5px, transparent 9px, transparent),
+      radial-gradient(#cbcdda, #cbcdda);
+  }
+
+  .theme-canvas.active::after {
+    transform: translateX(130px);
+    box-shadow:
+      10px 60px 0 10px transparent, 65px 60px 0 5px transparent, 95px 70px 0 10px transparent,
+      135px 45px 0 5px transparent, 170px 35px 0 10px transparent, 195px -5px 0 10px transparent,
+      10px 0 0 50px rgba(255, 255, 255, .2),
+      -15px 0 0 50px rgba(255, 255, 255, .15),
+      -40px 0 0 50px rgba(255, 255, 255, .21),
+      10px 40px 0 10px transparent, 70px 35px 0 10px transparent, 95px 40px 0 10px transparent,
+      135px 20px 0 10px transparent, 155px 15px 0 10px transparent, 190px -20px 0 10px transparent;
+  }
+
+  /* 深色下图片与二维码：二维码必须保持白底，否则扫不出来 */
+  [data-theme="dark"] .qr {
+    background: #fff;
+    padding: 6px;
+    width: 192px;
+    height: 192px;
+  }
+
+  [data-theme="dark"] .product-icon,
+  [data-theme="dark"] .dlg-avatar {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
+  }
+
+  /* 主题切换瞬间统一过渡，避免只有部分元素渐变 */
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition: background-color .28s ease, color .28s ease, border-color .28s ease,
+                box-shadow .28s ease !important;
+  }
 
   /* ========== 移动端 ========== */
   @media (max-width: 520px) {
@@ -357,11 +541,22 @@
     .contact-row { padding: 16px 18px; }
     .dialog { padding: 28px 20px 22px; }
     .qr { width: 160px; height: 160px; }
+    [data-theme="dark"] .qr { width: 172px; height: 172px; }
+    .theme-fab { top: 12px; right: 12px; }
+    .theme-switch { width: 84px; height: 35px; }
+    .theme-canvas { transform: scale(0.3818); }
   }
 </style>
 </head>
 <body>
 <div class="top-bg"></div>
+
+<!-- 深色 / 浅色主题开关 -->
+<div class="theme-fab">
+  <div class="theme-switch" role="switch" tabindex="0" aria-checked="false" aria-label="切换深色/浅色主题">
+    <div class="theme-canvas"></div>
+  </div>
+</div>
 
 <div class="wrap">
 
@@ -483,6 +678,64 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && mask.classList.contains('show')) closeDialog();
     });
+  })();
+
+  /* 深色 / 浅色主题切换
+     与 hengshuistyle 共用 localStorage 的 hst-theme，同源下两个站点设置互通。
+     首次访问且没有存过值时，跟随系统 prefers-color-scheme。 */
+  (function () {
+    var KEY = 'hst-theme';
+    var root = document.documentElement;
+    var canvas = document.querySelector('.theme-canvas');
+    var wrap = document.querySelector('.theme-switch');
+    var metaColor = document.querySelector('meta[name="theme-color"]');
+
+    function isDark() {
+      return root.getAttribute('data-theme') === 'dark';
+    }
+
+    function sync() {
+      var dark = isDark();
+      if (canvas) canvas.classList.toggle('active', dark);
+      if (wrap) wrap.setAttribute('aria-checked', dark ? 'true' : 'false');
+      if (metaColor) metaColor.setAttribute('content', dark ? '#121517' : '#F2F3F5');
+    }
+
+    function apply(theme, remember) {
+      root.setAttribute('data-theme', theme);
+      if (remember !== false) {
+        try { localStorage.setItem(KEY, theme); } catch (e) {}
+      }
+      sync();
+    }
+
+    function toggle() {
+      // 切换期间给整页加过渡，切完移除，避免影响后续交互
+      root.classList.add('theme-transition');
+      window.setTimeout(function () {
+        root.classList.remove('theme-transition');
+      }, 320);
+      apply(isDark() ? 'light' : 'dark');
+    }
+
+    if (wrap) {
+      wrap.addEventListener('click', toggle);
+      wrap.addEventListener('keydown', function (e) {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    }
+
+    // 另一标签页（比如 hengshuistyle）改了主题，这边跟着变
+    window.addEventListener('storage', function (e) {
+      if (e.key === KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+        apply(e.newValue, false);
+      }
+    });
+
+    sync();
   })();
 </script>
 </body>
