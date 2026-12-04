@@ -200,11 +200,13 @@ if(m&&t==="dark"){m.setAttribute("content","#121517");}}catch(e){}})();</script>
     overflow-wrap: break-word;
   }
 
-  /* 产品链接单独一行，字号更小以便在窄栏内完整显示 */
+  /* 产品链接单独一行，字号更小以便在窄栏内完整显示；
+     网址没有空格，长域名在窄屏会撑破网格列，所以允许任意处断行 */
   .product-url {
     display: block;
     font-size: 11.5px;
     letter-spacing: -0.1px;
+    overflow-wrap: anywhere;
   }
 
   /* ========== 联系企业 ========== */
@@ -494,7 +496,7 @@ if(m&&t==="dark"){m.setAttribute("content","#121517");}}catch(e){}})();</script>
   /* ========== 移动端 ========== */
   @media (max-width: 520px) {
     .wrap { padding-top: 84px; }
-    .products { gap: 16px; }
+    .products { gap: 16px; grid-template-columns: 1fr; }
     .product-icon { width: 38px; height: 38px; }
     .product-name { font-size: 14px; }
     .product-desc { font-size: 12px; }
